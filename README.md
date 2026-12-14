@@ -11,7 +11,7 @@ A static site (plain HTML, CSS and a little JavaScript, no build step) styled li
 | `other.html` | Notes, certs, cool finds |
 | `css/style.css` | Colors, font and layout (colors are variables at the top) |
 | `js/main.js` | Boot text, status bar clock, keyboard shortcuts (optional; the site works without it) |
-| `assets/fonts/` | JetBrains Mono, SIL Open Font License |
+| `assets/fonts/` | eurlatgr, Fedora's Linux console font (GPL-2.0-or-later, see its README) |
 | `.nojekyll` | Tells GitHub Pages to serve the files as-is |
 
 ## Preview locally

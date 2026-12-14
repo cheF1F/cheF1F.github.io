@@ -38,10 +38,11 @@
 
   // [style, green part, rest]
   var lines = [
-    ["ok", "[  OK  ]", " Reached target: network"],
-    ["ok", "[  OK  ]", " Mounted /home/pdubz"],
-    ["ok", "[  OK  ]", " Indexed ~/projects"],
-    ["",   "",         "login: visitor (read-only)"]
+    ["ok", "[  OK  ]", " Reached target network.target."],
+    ["ok", "[  OK  ]", " Mounted home.mount - /home."],
+    ["ok", "[  OK  ]", " Started sshd.service."],
+    ["",   "",         ""],
+    ["",   "",         "pdubz login: visitor"]
   ];
 
   // Text is built with DOM nodes, never innerHTML.
