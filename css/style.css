@@ -1,0 +1,163 @@
+/* =========================================================
+   pdubz portfolio - shared styles
+   Look: a plain Linux terminal. Solid black, crisp 1px green lines,
+   no glow, no gradients. Edit the variables below to re-theme.
+   ========================================================= */
+
+/* Font: eurlatgr, the 8x16 bitmap font Fedora uses on its Linux text console.
+   GPL-2.0-or-later, see assets/fonts/README.md. Self-hosted: no outside requests.
+   It's a pixel font, so sizes are kept to multiples of 16px to stay sharp. */
+@font-face {
+  font-family: "eurlatgr";
+  src: url("../assets/fonts/eurlatgr.woff2") format("woff2");
+  font-weight: 400; font-style: normal; font-display: swap;
+}
+
+:root {
+  --bg: #000;
+  --green: #3bf06a;        /* lines, prompts, headings */
+  --green-dim: #1e8a3c;    /* secondary lines */
+  --hl: #0f3a1c;           /* hover / selected row background */
+  --text: #c6c6c6;         /* console light grey, like a real tty */
+  --muted: #8a8a8a;
+  --todo: #e0a030;         /* placeholders only */
+  --font: "eurlatgr", "DejaVu Sans Mono", Consolas, Menlo, monospace;
+  --maxw: 920px;
+  --bar-h: 34px;
+}
+
+* { box-sizing: border-box; min-width: 0; }
+html, body { margin: 0; padding: 0; background: var(--bg); }
+
+body {
+  color: var(--text);
+  font: 16px/24px var(--font);
+  font-synthesis: none;      /* no fake bold: a pixel font has one weight */
+  -webkit-font-smoothing: none;
+  -webkit-text-size-adjust: 100%;
+  padding-bottom: calc(var(--bar-h) + env(safe-area-inset-bottom));
+  overflow-x: clip;
+}
+
+::selection { background: var(--green); color: #000; }
+
+a { color: var(--green); text-decoration: underline; text-underline-offset: 3px; }
+a:hover, a:focus-visible { background: var(--hl); color: #fff; }
+:focus-visible { outline: 1px solid var(--green); outline-offset: 2px; }
+
+.skip-link { position: absolute; left: -9999px; top: 0; background: var(--green); color: #000; padding: 6px 10px; z-index: 100; }
+.skip-link:focus { left: 8px; top: 8px; }
+
+/* ---------- Page frame ---------- */
+
+.wrap { max-width: var(--maxw); margin: 0 auto; padding: 28px 20px 40px; }
+
+/* A box with its title sitting on the top border, like a TUI panel. */
+.box {
+  border: 1px solid var(--green-dim);
+  padding: 22px 22px 18px;
+  margin: 0 0 28px;
+  position: relative;
+}
+.box > .label {
+  position: absolute; top: -12px; left: 14px;
+  background: var(--bg); color: var(--green); padding: 0 8px;
+  line-height: 24px;
+}
+
+h1, h2, h3 { color: var(--green); font-weight: 400; line-height: 1.25; margin: 0 0 12px; }
+h1 { font-size: 32px; line-height: 40px; }
+h2, h3 { font-size: 16px; text-transform: none; }
+h2::before, h3::before { content: "## "; color: var(--muted); }
+p { margin: 0 0 10px; }
+
+.muted { color: var(--muted); }
+.prompt { color: var(--text); margin: 0 0 6px; }
+.prompt::before { content: "[visitor@pdubz ~]$ "; color: var(--green); }
+
+.todo { color: var(--todo); border: 1px dashed var(--todo); padding: 0 5px; }
+
+.cursor::after {
+  content: ""; display: inline-block; width: 8px; height: 2px;
+  background: var(--text); vertical-align: baseline; margin-left: 2px;
+  animation: blink 1.1s steps(1) infinite;
+}
+@keyframes blink { 50% { opacity: 0; } }
+
+/* ---------- Welcome screen ---------- */
+
+.boot { margin: 0 0 18px; white-space: pre-wrap; font: inherit; color: var(--muted); min-height: 120px; }
+.boot .ok { color: var(--green); }
+
+.menu { list-style: none; margin: 14px 0 6px; padding: 0; border-top: 1px solid var(--green-dim); }
+.menu li { border-bottom: 1px solid var(--green-dim); }
+.menu a {
+  display: grid; grid-template-columns: 2ch 14ch 1fr; gap: 0 12px; align-items: baseline;
+  padding: 11px 10px; text-decoration: none; color: var(--text);
+}
+.menu .key { color: var(--muted); }
+.menu .name { color: var(--green); }
+.menu .hint { color: var(--muted); }
+.menu a:hover, .menu a:focus-visible { background: var(--hl); outline: none; }
+.menu a:hover .name, .menu a:focus-visible .name { color: #fff; }
+.menu a:hover .key, .menu a:focus-visible .key { color: var(--green); }
+
+.btn-skip {
+  float: right; background: none; border: 1px solid var(--green-dim); color: var(--muted);
+  font: inherit; padding: 0 8px; cursor: pointer;
+}
+.btn-skip:hover { color: var(--green); border-color: var(--green); }
+.hidden { display: none !important; }
+
+dl.kv { display: grid; grid-template-columns: 10ch 1fr; gap: 6px 14px; margin: 0; }
+dl.kv dt { color: var(--green); }
+dl.kv dd { margin: 0; }
+
+/* ---------- Project / note entries ---------- */
+
+.entries { display: grid; gap: 28px 24px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); }
+.entries .box { margin: 0; }
+.meta { color: var(--muted); margin: 0 0 8px; }
+.tags { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 12px; padding: 0; margin: 12px 0 0; color: var(--green); }
+.tags li::before { content: "#"; color: var(--muted); }
+
+/* ---------- Bottom status bar (the site's main nav) ---------- */
+
+.statusbar {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 20;
+  background: var(--green); color: #000;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.statusbar .in {
+  height: var(--bar-h);
+  display: flex; align-items: center; gap: 4px; padding: 0 10px;
+  overflow-x: auto; white-space: nowrap; scrollbar-width: none;
+}
+.statusbar .sess { margin-right: 10px; }
+.statusbar a { color: #000; text-decoration: none; padding: 4px 8px; }
+.statusbar a:hover, .statusbar a:focus-visible { background: #000; color: var(--green); outline: none; }
+.statusbar a[aria-current="page"] { background: #000; color: var(--green); }
+.statusbar a[aria-current="page"]::after { content: "*"; }
+.statusbar .clock { margin-left: auto; padding-left: 12px; }
+
+footer { color: var(--muted); border-top: 1px solid var(--green-dim); padding-top: 12px; }
+
+/* ---------- Phones ---------- */
+@media (max-width: 600px) {
+  .wrap { padding: 22px 14px 30px; }
+  .box { padding: 20px 14px 14px; }
+  .menu a { grid-template-columns: 2ch 1fr; }
+  .menu .hint { grid-column: 2; }
+  dl.kv { grid-template-columns: 1fr; gap: 0; }
+  dl.kv dd { margin-bottom: 8px; }
+  .statusbar .sess, .statusbar .clock { display: none; }
+  .statusbar .in { justify-content: space-around; }
+}
+
+/* Keyboard tips are useless on touch screens */
+@media (hover: none) { .kbd-hint { display: none; } }
+
+/* ---------- Respect "reduce motion" ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::after, *::before { animation: none !important; }
+}
